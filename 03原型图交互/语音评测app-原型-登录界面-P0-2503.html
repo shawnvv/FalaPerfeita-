@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>葡语语音评测 · 登录/注册原型</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #EFF2F7;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* 手机容器 */
+        .phone {
+            width: 375px;
+            min-height: 660px;
+            background-color: #F8F9FC;
+            border-radius: 44px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            padding: 12px 20px 6px 20px;
+            background: #F8F9FC;
+            font-size: 14px;
+            font-weight: 590;
+            color: #1C2A3E;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px 20px 30px;
+        }
+
+        /* Logo区域 */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 32px;
+            margin-top: 16px;
+        }
+        .logo-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, #2C6E9F, #1B4A6E);
+            border-radius: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            box-shadow: 0 8px 20px rgba(44,110,159,0.2);
+            margin-bottom: 12px;
+        }
+        .app-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1A2C3E;
+            letter-spacing: -0.3px;
+        }
+        .app-tagline {
+            font-size: 13px;
+            color: #6C7A91;
+            margin-top: 4px;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 24px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            margin-bottom: 20px;
+        }
+
+        /* 登录方式切换tab */
+        .login-tabs {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #EDF2F7;
+        }
+        .login-tab {
+            font-size: 16px;
+            font-weight: 600;
+            padding-bottom: 12px;
+            color: #8E9AAE;
+            cursor: pointer;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+        .login-tab.active {
+            color: #2C6E9F;
+            border-bottom-color: #2C6E9F;
+        }
+
+        /* 表单组 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .input-wrapper {
+            background: #F7F9FD;
+            border-radius: 20px;
+            padding: 4px 16px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #E9EDF2;
+            transition: 0.2s;
+        }
+        .input-wrapper:focus-within {
+            border-color: #2C6E9F;
+            background: white;
+        }
+        .input-icon {
+            color: #9AA6B9;
+            font-size: 18px;
+            width: 28px;
+        }
+        .input-field {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 14px 0;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+        }
+        .input-field::placeholder {
+            color: #BCC6D4;
+        }
+        .code-row {
+            display: flex;
+            gap: 12px;
+        }
+        .code-row .input-wrapper {
+            flex: 1;
+        }
+        .send-code-btn {
+            background: #F0F4FA;
+            border: none;
+            border-radius: 20px;
+            padding: 0 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #2C6E9F;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .send-code-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .send-code-btn:active:not(:disabled) {
+            background: #E2E8F2;
+        }
+
+        /* 辅助操作 */
+        .helper-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 16px 0 24px;
+            font-size: 13px;
+        }
+        .helper-link {
+            color: #2C6E9F;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #6C7A91;
+            font-size: 13px;
+        }
+
+        /* 按钮 */
+        .btn-primary {
+            background: #2C6E9F;
+            border: none;
+            border-radius: 30px;
+            padding: 14px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary:active {
+            background: #1f5279;
+            transform: scale(0.98);
+        }
+
+        /* 第三方登录 */
+        .social-login {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #BCC6D4;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: #E9EDF2;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+        }
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            background: #F7F9FD;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #5E6F8D;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .social-icon:active {
+            background: #EDF2F7;
+            transform: scale(0.95);
+        }
+
+        /* 注册/登录切换 */
+        .footer-note {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #6C7A91;
+        }
+        .footer-link {
+            color: #2C6E9F;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        /* 隐藏内容 */
+        .hidden {
+            display: none;
+        }
+
+        /* Toast 提示 */
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            z-index: 1000;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .toast-message.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+<div class="phone">
+    <div class="status-bar">
+        <span>9:41</span>
+        <span><i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+    </div>
+    <div class="main-content">
+        <!-- Logo 区域 -->
+        <div class="logo-area">
+            <div class="logo-icon">
+                <i class="fas fa-microphone-alt"></i>
+            </div>
+            <div class="app-name">FalaPerfeita</div>
+            <div class="app-tagline">葡语发音多维评测 · 让语音更地道</div>
+        </div>
+
+        <!-- 登录/注册卡片容器 -->
+        <div class="card">
+            <!-- 登录视图 -->
+            <div id="loginView">
+                <!-- 登录方式切换 -->
+                <div class="login-tabs">
+                    <div class="login-tab active" data-login-type="password">密码登录</div>
+                    <div class="login-tab" data-login-type="sms">验证码登录</div>
+                </div>
+
+                <!-- 密码登录表单 -->
+                <div id="passwordLoginForm">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone-alt input-icon"></i>
+                            <input type="tel" class="input-field" id="phonePwd" placeholder="手机号" maxlength="11">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="input-field" id="password" placeholder="密码">
+                            <i class="fas fa-eye-slash" style="color:#9AA6B9; cursor:pointer;" id="togglePwd"></i>
+                        </div>
+                    </div>
+                    <div class="helper-links">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberPwd"> 记住密码
+                        </label>
+                        <a href="#" class="helper-link" id="forgotPwdLink">忘记密码？</a>
+                    </div>
+                    <button class="btn-primary" id="loginPwdBtn">登 录</button>
+                </div>
+
+                <!-- 验证码登录表单 -->
+                <div id="smsLoginForm" class="hidden">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone-alt input-icon"></i>
+                            <input type="tel" class="input-field" id="phoneSms" placeholder="手机号" maxlength="11">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="code-row">
+                            <div class="input-wrapper">
+                                <i class="fas fa-key input-icon"></i>
+                                <input type="text" class="input-field" id="smsCode" placeholder="验证码">
+                            </div>
+                            <button class="send-code-btn" id="sendCodeBtn">获取验证码</button>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="loginSmsBtn">登录</button>
+                </div>
+
+                <!-- 第三方登录 -->
+                <div class="social-login">
+                    <div class="divider">
+                        <span class="divider-line"></span>
+                        <span>其他登录方式</span>
+                        <span class="divider-line"></span>
+                    </div>
+                    <div class="social-icons">
+                        <div class="social-icon" data-provider="wechat"><i class="fab fa-weixin"></i></div>
+                        <div class="social-icon" data-provider="apple"><i class="fab fa-apple"></i></div>
+                        <div class="social-icon" data-provider="google"><i class="fab fa-google"></i></div>
+                    </div>
+                </div>
+
+                <div class="footer-note">
+                    没有账号？
+                    <a href="#" class="footer-link" id="toRegisterBtn">立即注册</a>
+                </div>
+            </div>
+
+            <!-- 注册视图 (初始隐藏) -->
+            <div id="registerView" class="hidden">
+                <div style="margin-bottom: 24px;">
+                    <h3 style="font-size: 20px; font-weight: 700;">创建账号</h3>
+                    <p style="font-size: 13px; color:#6C7A91; margin-top: 4px;">开启葡语发音多维评测之旅</p>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" class="input-field" id="regNickname" placeholder="昵称" maxlength="20">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone-alt input-icon"></i>
+                        <input type="tel" class="input-field" id="regPhone" placeholder="手机号" maxlength="11">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="code-row">
+                        <div class="input-wrapper">
+                            <i class="fas fa-key input-icon"></i>
+                            <input type="text" class="input-field" id="regSmsCode" placeholder="验证码">
+                        </div>
+                        <button class="send-code-btn" id="regSendCodeBtn">获取验证码</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="input-field" id="regPassword" placeholder="密码 (8-20位字母/数字)">
+                        <i class="fas fa-eye-slash" style="color:#9AA6B9; cursor:pointer;" id="toggleRegPwd"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-check-circle input-icon"></i>
+                        <input type="password" class="input-field" id="regConfirmPwd" placeholder="确认密码">
+                    </div>
+                </div>
+                <div class="helper-links" style="justify-content: flex-start;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms"> 我已阅读并同意
+                        <a href="#" style="color:#2C6E9F; text-decoration: none;">《用户协议》</a> 和
+                        <a href="#" style="color:#2C6E9F; text-decoration: none;">《隐私政策》</a>
+                    </label>
+                </div>
+                <button class="btn-primary" id="registerBtn">注 册</button>
+                <div class="footer-note">
+                    已有账号？
+                    <a href="#" class="footer-link" id="toLoginBtn">返回登录</a>
+                </div>
+            </div>
+
+            <!-- 忘记密码视图 (初始隐藏) -->
+            <div id="forgotView" class="hidden">
+                <div style="margin-bottom: 24px;">
+                    <h3 style="font-size: 20px; font-weight: 700;">找回密码</h3>
+                    <p style="font-size: 13px; color:#6C7A91; margin-top: 4px;">通过手机号重置密码</p>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone-alt input-icon"></i>
+                        <input type="tel" class="input-field" id="forgotPhone" placeholder="已绑定手机号" maxlength="11">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="code-row">
+                        <div class="input-wrapper">
+                            <i class="fas fa-key input-icon"></i>
+                            <input type="text" class="input-field" id="forgotSmsCode" placeholder="验证码">
+                        </div>
+                        <button class="send-code-btn" id="forgotSendCodeBtn">获取验证码</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="input-field" id="newPassword" placeholder="新密码">
+                        <i class="fas fa-eye-slash" style="color:#9AA6B9; cursor:pointer;" id="toggleNewPwd"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-check-circle input-icon"></i>
+                        <input type="password" class="input-field" id="confirmNewPwd" placeholder="确认新密码">
+                    </div>
+                </div>
+                <button class="btn-primary" id="resetPwdBtn">重置密码</button>
+                <div class="footer-note">
+                    <a href="#" class="footer-link" id="backToLoginFromForgot">返回登录</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 简易 Toast 提示 -->
+<div id="toast" class="toast-message"></div>
+
+<script>
+    // DOM 元素
+    const loginView = document.getElementById('loginView');
+    const registerView = document.getElementById('registerView');
+    const forgotView = document.getElementById('forgotView');
+    const passwordLoginForm = document.getElementById('passwordLoginForm');
+    const smsLoginForm = document.getElementById('smsLoginForm');
+    const loginTabs = document.querySelectorAll('.login-tab');
+    let currentLoginType = 'password'; // password / sms
+
+    // 辅助函数
+    function showToast(msg, duration = 2000) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, duration);
+    }
+
+    // 简单的手机号校验
+    function isValidPhone(phone) {
+        return /^1[3-9]\d{9}$/.test(phone);
+    }
+
+    // 倒计时逻辑
+    let countdownTimer = null;
+    function startCountdown(btn, seconds = 60) {
+        let remaining = seconds;
+        btn.disabled = true;
+        btn.textContent = `${remaining}秒后重试`;
+        countdownTimer = setInterval(() => {
+            remaining--;
+            if (remaining <= 0) {
+                clearInterval(countdownTimer);
+                btn.disabled = false;
+                btn.textContent = '获取验证码';
+            } else {
+                btn.textContent = `${remaining}秒后重试`;
+            }
+        }, 1000);
+    }
+
+    // 模拟发送验证码
+    function simulateSendCode(phone, btn) {
+        if (!isValidPhone(phone)) {
+            showToast('请输入正确的11位手机号');
+            return false;
+        }
+        showToast(`验证码已发送至 ${phone} (测试码: 123456)`);
+        startCountdown(btn);
+        return true;
+    }
+
+    // 切换登录方式
+    function switchLoginType(type) {
+        currentLoginType = type;
+        if (type === 'password') {
+            passwordLoginForm.classList.remove('hidden');
+            smsLoginForm.classList.add('hidden');
+        } else {
+            passwordLoginForm.classList.add('hidden');
+            smsLoginForm.classList.remove('hidden');
+        }
+        loginTabs.forEach(tab => {
+            const tabType = tab.getAttribute('data-login-type');
+            if (tabType === type) {
+                tab.classList.add('active');
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+    }
+
+    // 视图切换 (登录/注册/忘记密码)
+    function showLogin() {
+        loginView.classList.remove('hidden');
+        registerView.classList.add('hidden');
+        forgotView.classList.add('hidden');
+    }
+    function showRegister() {
+        loginView.classList.add('hidden');
+        registerView.classList.remove('hidden');
+        forgotView.classList.add('hidden');
+    }
+    function showForgot() {
+        loginView.classList.add('hidden');
+        registerView.classList.add('hidden');
+        forgotView.classList.remove('hidden');
+    }
+
+    // 模拟登录成功
+    function handleLoginSuccess() {
+        showToast('登录成功，即将进入首页...');
+        setTimeout(() => {
+            // 实际场景跳转，这里仅模拟提示
+            alert('演示模式：登录成功，将跳转至评测主页。');
+            // 可重定向到主产品界面（此处不做实际跳转，仅示意）
+        }, 800);
+    }
+
+    // 密码登录
+    function passwordLogin() {
+        const phone = document.getElementById('phonePwd').value.trim();
+        const pwd = document.getElementById('password').value;
+        if (!isValidPhone(phone)) {
+            showToast('请输入正确的手机号');
+            return;
+        }
+        if (pwd.length < 6) {
+            showToast('密码长度至少6位');
+            return;
+        }
+        // 模拟验证：演示使用任意手机号+密码均可登录（实际需对接后端）
+        showToast('验证中...');
+        setTimeout(() => {
+            handleLoginSuccess();
+        }, 500);
+    }
+
+    // 验证码登录
+    function smsLogin() {
+        const phone = document.getElementById('phoneSms').value.trim();
+        const code = document.getElementById('smsCode').value.trim();
+        if (!isValidPhone(phone)) {
+            showToast('请输入正确的手机号');
+            return;
+        }
+        if (code.length !== 6) {
+            showToast('请输入6位验证码');
+            return;
+        }
+        // 模拟验证码校验（演示：任意6位数字均可，实际需比对）
+        showToast('验证中...');
+        setTimeout(() => {
+            handleLoginSuccess();
+        }, 500);
+    }
+
+    // 注册
+    function register() {
+        const nickname = document.getElementById('regNickname').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const code = document.getElementById('regSmsCode').value.trim();
+        const pwd = document.getElementById('regPassword').value;
+        const confirmPwd = document.getElementById('regConfirmPwd').value;
+        const agree = document.getElementById('agreeTerms').checked;
+
+        if (!nickname) {
+            showToast('请输入昵称');
+            return;
+        }
+        if (!isValidPhone(phone)) {
+            showToast('请输入正确的手机号');
+            return;
+        }
+        if (code.length !== 6) {
+            showToast('请输入6位验证码');
+            return;
+        }
+        if (pwd.length < 6) {
+            showToast('密码至少6位');
+            return;
+        }
+        if (pwd !== confirmPwd) {
+            showToast('两次输入的密码不一致');
+            return;
+        }
+        if (!agree) {
+            showToast('请阅读并同意用户协议');
+            return;
+        }
+        showToast('注册成功，自动登录...');
+        setTimeout(() => {
+            handleLoginSuccess();
+        }, 800);
+    }
+
+    // 重置密码
+    function resetPassword() {
+        const phone = document.getElementById('forgotPhone').value.trim();
+        const code = document.getElementById('forgotSmsCode').value.trim();
+        const newPwd = document.getElementById('newPassword').value;
+        const confirmPwd = document.getElementById('confirmNewPwd').value;
+
+        if (!isValidPhone(phone)) {
+            showToast('请输入正确的手机号');
+            return;
+        }
+        if (code.length !== 6) {
+            showToast('请输入6位验证码');
+            return;
+        }
+        if (newPwd.length < 6) {
+            showToast('新密码至少6位');
+            return;
+        }
+        if (newPwd !== confirmPwd) {
+            showToast('两次输入的密码不一致');
+            return;
+        }
+        showToast('密码重置成功，请重新登录');
+        setTimeout(() => {
+            showLogin();
+            // 清空忘记密码表单
+            document.getElementById('forgotPhone').value = '';
+            document.getElementById('forgotSmsCode').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmNewPwd').value = '';
+        }, 1000);
+    }
+
+    // 事件绑定
+    function bindEvents() {
+        // 登录方式切换
+        loginTabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                const type = tab.getAttribute('data-login-type');
+                switchLoginType(type);
+            });
+        });
+
+        // 密码登录按钮
+        document.getElementById('loginPwdBtn').addEventListener('click', passwordLogin);
+        // 验证码登录按钮
+        document.getElementById('loginSmsBtn').addEventListener('click', smsLogin);
+        // 发送验证码（验证码登录）
+        document.getElementById('sendCodeBtn').addEventListener('click', () => {
+            const phone = document.getElementById('phoneSms').value.trim();
+            simulateSendCode(phone, document.getElementById('sendCodeBtn'));
+        });
+        // 注册发送验证码
+        document.getElementById('regSendCodeBtn').addEventListener('click', () => {
+            const phone = document.getElementById('regPhone').value.trim();
+            simulateSendCode(phone, document.getElementById('regSendCodeBtn'));
+        });
+        // 忘记密码发送验证码
+        document.getElementById('forgotSendCodeBtn').addEventListener('click', () => {
+            const phone = document.getElementById('forgotPhone').value.trim();
+            simulateSendCode(phone, document.getElementById('forgotSendCodeBtn'));
+        });
+
+        // 注册按钮
+        document.getElementById('registerBtn').addEventListener('click', register);
+        // 重置密码按钮
+        document.getElementById('resetPwdBtn').addEventListener('click', resetPassword);
+
+        // 页面跳转
+        document.getElementById('toRegisterBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showRegister();
+        });
+        document.getElementById('toLoginBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showLogin();
+        });
+        document.getElementById('forgotPwdLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            showForgot();
+        });
+        document.getElementById('backToLoginFromForgot').addEventListener('click', (e) => {
+            e.preventDefault();
+            showLogin();
+        });
+
+        // 密码显示/隐藏
+        const togglePwd = document.getElementById('togglePwd');
+        const pwdInput = document.getElementById('password');
+        togglePwd.addEventListener('click', () => {
+            const type = pwdInput.type === 'password' ? 'text' : 'password';
+            pwdInput.type = type;
+            togglePwd.classList.toggle('fa-eye-slash');
+            togglePwd.classList.toggle('fa-eye');
+        });
+        const toggleRegPwd = document.getElementById('toggleRegPwd');
+        const regPwdInput = document.getElementById('regPassword');
+        toggleRegPwd.addEventListener('click', () => {
+            const type = regPwdInput.type === 'password' ? 'text' : 'password';
+            regPwdInput.type = type;
+            toggleRegPwd.classList.toggle('fa-eye-slash');
+            toggleRegPwd.classList.toggle('fa-eye');
+        });
+        const toggleNewPwd = document.getElementById('toggleNewPwd');
+        const newPwdInput = document.getElementById('newPassword');
+        if (toggleNewPwd) {
+            toggleNewPwd.addEventListener('click', () => {
+                const type = newPwdInput.type === 'password' ? 'text' : 'password';
+                newPwdInput.type = type;
+                toggleNewPwd.classList.toggle('fa-eye-slash');
+                toggleNewPwd.classList.toggle('fa-eye');
+            });
+        }
+
+        // 第三方登录模拟
+        const socialIcons = document.querySelectorAll('.social-icon');
+        socialIcons.forEach(icon => {
+            icon.addEventListener('click', () => {
+                const provider = icon.getAttribute('data-provider');
+                showToast(`即将使用${provider === 'wechat' ? '微信' : provider === 'apple' ? 'Apple ID' : 'Google'}登录`);
+                setTimeout(() => {
+                    handleLoginSuccess();
+                }, 500);
+            });
+        });
+    }
+
+    // 初始化：默认密码登录
+    function init() {
+        switchLoginType('password');
+        bindEvents();
+    }
+    init();
+</script>
+</body>
+</html>

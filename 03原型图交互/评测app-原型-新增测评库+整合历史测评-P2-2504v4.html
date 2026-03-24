@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>葡语语音评测 · 多维度发音分析 | 评测库+历史整合</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #EFF2F7;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .phone {
+            width: 375px;
+            height: 700px;
+            background-color: #F8F9FC;
+            border-radius: 44px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            padding: 12px 20px 6px 20px;
+            background: #F8F9FC;
+            font-size: 14px;
+            font-weight: 590;
+            color: #1C2A3E;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 16px 20px 16px;
+            scroll-behavior: smooth;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s;
+        }
+
+        .metrics-grid {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0 18px;
+            flex-wrap: wrap;
+        }
+        .metric-card {
+            flex: 1;
+            background: #F2F5FA;
+            border-radius: 20px;
+            padding: 12px 6px;
+            text-align: center;
+            min-width: 70px;
+        }
+        .metric-title {
+            font-size: 12px;
+            font-weight: 500;
+            color: #5E6F8D;
+            letter-spacing: 0.3px;
+            margin-bottom: 8px;
+        }
+        .metric-percent {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1F2A44;
+        }
+        .progress-bar-bg {
+            background: #E2E8F0;
+            border-radius: 10px;
+            height: 6px;
+            width: 100%;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 6px;
+            border-radius: 10px;
+            width: 0%;
+            background: #2C6E9F;
+        }
+        .fill-green { background: #4CAF50; }
+        .fill-orange { background: #FFB74D; }
+
+        .record-btn {
+            width: 80px;
+            height: 80px;
+            background: #2C6E9F;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px auto 16px;
+            box-shadow: 0 8px 20px rgba(44,110,159,0.3);
+            cursor: pointer;
+            transition: 0.1s linear;
+            color: white;
+            font-size: 32px;
+        }
+        .record-btn:active { transform: scale(0.96); background: #1f5279; }
+        .wave-animation {
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(44,110,159,0.5);}
+            100% { box-shadow: 0 0 0 12px rgba(44,110,159,0);}
+        }
+
+        .bottom-tab {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(20px);
+            border-top: 0.5px solid #E9EDF2;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 12px 22px;
+            border-radius: 0 0 44px 44px;
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: #8E9AAE;
+            cursor: pointer;
+            transition: 0.1s;
+            font-weight: 500;
+            flex: 1;
+        }
+        .tab-item i { font-size: 20px; }
+        .tab-active { color: #2C6E9F; font-weight: 600; }
+
+        .feed-card {
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #F0F2F6;
+        }
+        .feed-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .avatar {
+            width: 44px;
+            height: 44px;
+            background: #CDDFF0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2C6E9F;
+            font-weight: bold;
+        }
+        .feed-sentence {
+            background: #F7F9FD;
+            padding: 12px;
+            border-radius: 18px;
+            font-size: 15px;
+            margin: 12px 0;
+            font-weight: 500;
+            color: #1F2A44;
+        }
+        .micro-metrics {
+            display: flex;
+            gap: 12px;
+            margin: 10px 0;
+            font-size: 11px;
+            color: #4A5B7A;
+            flex-wrap: wrap;
+        }
+        .micro-metrics span i { margin-right: 4px; width: 14px;}
+
+        .history-item {
+            background: white;
+            border-radius: 20px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-left: 4px solid #2C6E9F;
+        }
+        .history-score-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .history-dimensions {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+            flex-wrap: wrap;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #2C6E9F 0%, #1B4A6E 100%);
+            border-radius: 28px;
+            padding: 24px 20px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .stat-grid {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            border-radius: 28px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .stat-cell { text-align: center; flex:1;}
+
+        .btn-outline {
+            border: 1px solid #CDDFF0;
+            background: white;
+            border-radius: 40px;
+            padding: 10px;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: #2C6E9F;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px;
+            font-weight: 500;
+        }
+        .badge {
+            background: #F2F5FA;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 11px;
+        }
+
+        /* 评测库样式 */
+        .level-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .level-tab {
+            background: #F0F4FA;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2C6E9F;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .level-tab.active-level {
+            background: #2C6E9F;
+            color: white;
+        }
+        .sentence-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .sentence-card:active { background: #F5F7FC; }
+        .sentence-text {
+            font-weight: 500;
+            font-size: 15px;
+            color: #1F2A44;
+            flex: 1;
+        }
+        .start-icon {
+            color: #2C6E9F;
+            font-size: 18px;
+        }
+
+        .main-content::-webkit-scrollbar { width: 4px; }
+    </style>
+</head>
+<body>
+<div class="phone">
+    <div class="status-bar">
+        <span>9:41</span>
+        <span><i class="fas fa-signal"></i> <i class="fas fa-battery-full"></i></span>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <!-- 页面1：评测界面 -->
+        <div id="pageEval" class="page active-page">
+            <div style="margin: 6px 0 8px;">
+                <h2 style="font-size: 26px; font-weight: 700; color: #1A2C3E;">Olá, 李华</h2>
+                <p style="color:#6C7A91; margin-top: 4px;">今日挑战 · 提升发音多维力</p>
+            </div>
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="badge"><i class="fas fa-microphone-alt"></i> 朗读文本</span>
+                    <i class="fas fa-sync-alt" id="refreshSentenceBtn" style="color:#2C6E9F; cursor:pointer;"></i>
+                </div>
+                <p id="currentSentence" style="font-size: 20px; font-weight: 500; line-height: 1.4; margin: 16px 0 12px; color:#1F2A44;">Você gostaria de visitar Lisboa amanhã?</p>
+                <div style="display: flex; justify-content: flex-end;">
+                    <i class="fas fa-volume-up" style="color:#6C7A91; background:#F0F4FA; padding: 8px; border-radius: 30px; cursor:pointer;" id="playStandardAudio"></i>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <div class="record-btn" id="recordButton">
+                    <i class="fas fa-microphone"></i>
+                </div>
+                <div id="waveVisual" style="height: 24px; display: flex; justify-content: center; gap: 4px; margin-bottom: 8px; visibility: hidden;">
+                    <div style="width: 4px; height: 12px; background:#2C6E9F; border-radius: 2px;"></div>
+                    <div style="width: 4px; height: 20px; background:#2C6E9F;"></div>
+                    <div style="width: 4px; height: 8px; background:#2C6E9F;"></div>
+                </div>
+                <span id="recordingHint" style="font-size:12px; color:#8E9AAE;">点击麦克风开始评测</span>
+            </div>
+
+            <div style="margin: 12px 0 12px;">
+                <h4 style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">📊 多维度发音分析</h4>
+                <div class="metrics-grid" id="metricsContainer"></div>
+            </div>
+
+            <div class="card" style="padding: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                    <span style="font-size: 14px; color:#5E6F8D;">综合得分</span>
+                    <span id="totalScore" style="font-size: 34px; font-weight: 800; color:#2C6E9F;">4.2</span>
+                </div>
+                <div id="suggestionText" style="background: #F0F6FE; padding: 12px; border-radius: 20px; margin: 12px 0 16px; font-size: 13px; color:#2C6E9F;">
+                    💡 韵律得分偏低，建议模仿重音节奏。
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-outline" style="flex:1;" id="reEvalBtn">重新评测</button>
+                    <button class="btn-primary" style="flex:1;" id="saveRecordBtn">保存记录</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面2：广场界面 -->
+        <div id="pageSquare" class="page">
+            <div style="margin: 8px 0 12px;">
+                <h2 style="font-size: 26px; font-weight: 700;">广场</h2>
+                <div style="display: flex; gap: 16px; margin-top: 12px;">
+                    <span style="font-weight: 600; border-bottom: 2px solid #2C6E9F;">推荐</span>
+                    <span style="color:#8E9AAE;">最新</span>
+                </div>
+            </div>
+            <div class="card" style="background: linear-gradient(120deg, #E9F0F9, #D9E6F2); padding: 14px;">
+                <div style="display: flex; justify-content: space-between;"><span><i class="fas fa-trophy"></i> 官方挑战</span><span>🔥 342人参与</span></div>
+                <p style="font-weight: 700; margin-top: 8px;">🎙️ 葡语语调冲刺周</p>
+                <small>模仿卡蒙斯诗句，赢取徽章</small>
+            </div>
+            <div id="squareFeedList"></div>
+        </div>
+
+        <!-- 页面3：评测库（新增） -->
+        <div id="pageLibrary" class="page">
+            <div style="margin: 8px 0 12px;">
+                <h2 style="font-size: 26px; font-weight: 700;">📚 评测库</h2>
+                <p style="color:#6C7A91; font-size: 13px;">从易到难，选择句子开始练习</p>
+            </div>
+            <div class="level-tabs" id="levelTabs"></div>
+            <div id="sentencesList"></div>
+        </div>
+
+        <!-- 页面4：我的（整合历史评测） -->
+        <div id="pageProfile" class="page">
+            <div class="profile-header">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="background: white; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color:#2C6E9F; font-size: 28px;"><i class="fas fa-user-graduate"></i></div>
+                    <div><h3>Ana Li</h3><p>Nível ·  Linguista 🌟</p></div>
+                </div>
+                <div style="margin-top: 12px;"><i class="fas fa-calendar-alt"></i> 加入 89天 · 累计学习 36h</div>
+            </div>
+            <div class="stat-grid" id="profileStats">
+                <div class="stat-cell"><span style="font-weight:800; font-size:24px;" id="statCount">0</span><div>评测次数</div></div>
+                <div class="stat-cell"><span style="font-weight:800; font-size:24px;" id="statAvg">0.0</span><div>平均分</div></div>
+                <div class="stat-cell"><span style="font-weight:800; font-size:24px;">12</span><div>连续打卡</div></div>
+            </div>
+
+            <!-- 历史评测区域（整合到我的） -->
+            <div style="margin: 12px 0 8px;">
+                <h4 style="font-size: 18px; font-weight: 600;">📜 历史评测记录</h4>
+                <p style="font-size:12px; color:#8E9AAE;">近期的发音分析存档</p>
+            </div>
+            <div id="historyListContainer"></div>
+            <div id="emptyHistoryMsg" style="text-align: center; padding: 20px; color: #8E9AAE; display: none;">
+                <i class="fas fa-folder-open" style="font-size: 44px;"></i>
+                <p>暂无历史评测，快去尝试第一句吧！</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0;">
+                <div class="card" style="text-align: center; padding: 16px;"><i class="fas fa-bookmark" style="font-size: 24px;"></i><div>我的收藏</div></div>
+                <div class="card" style="text-align: center; padding: 16px;"><i class="fas fa-spell-check"></i><div>发音纠错本</div></div>
+                <div class="card" style="text-align: center; padding: 16px;"><i class="fas fa-medal"></i><div>成就徽章</div></div>
+                <div class="card" style="text-align: center; padding: 16px;"><i class="fas fa-sliders-h"></i><div>设置</div></div>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, #FFEAD2, #FFF0E0);">
+                <div style="display: flex; justify-content: space-between;"><span><i class="fas fa-crown"></i> VIP 无限次评测</span><button style="background:#FFB74D; border:none; border-radius: 40px; padding: 8px 16px;">立即升级</button></div>
+                <small>AI逐音素纠错 + 韵律分析报告</small>
+            </div>
+            <div style="text-align: center; font-size: 11px; margin: 20px;">v2.0.0 · 葡语发音多维评测</div>
+        </div>
+    </div>
+
+    <!-- 底部 Tab栏：5个选项 -->
+    <div class="bottom-tab">
+        <div class="tab-item" data-tab="eval"><i class="fas fa-microphone-alt"></i><span>评测</span></div>
+        <div class="tab-item" data-tab="square"><i class="fas fa-comments"></i><span>广场</span></div>
+        <div class="tab-item" data-tab="library"><i class="fas fa-book-open"></i><span>评测库</span></div>
+        <div class="tab-item" data-tab="profile"><i class="fas fa-user"></i><span>我的</span></div>
+    </div>
+</div>
+
+<script>
+    // ---------- 全局数据 ----------
+    const DIMENSIONS = [
+        { key: "completeness", name: "发音完整度", color: "fill-green" },
+        { key: "phoneme", name: "音素准确度", color: "fill-green" },
+        { key: "fluency", name: "流畅度", color: "fill-orange" },
+        { key: "prosody", name: "韵律", color: "fill-orange" }
+    ];
+
+    // 评测库数据：按级别从易到难
+    const libraryData = {
+        A1: [
+            "Olá, tudo bem?",
+            "Meu nome é Ana.",
+            "Eu gosto de café.",
+            "Onde fica o banheiro?"
+        ],
+        A2: [
+            "Você gostaria de visitar Lisboa amanhã?",
+            "Onde fica a estação de São Bento?",
+            "A comida portuguesa é deliciosa!",
+            "Eu aprendo português todos os dias."
+        ],
+        B1: [
+            "Se eu tivesse mais tempo, viajaria para o Algarve.",
+            "Apesar do trânsito, conseguimos chegar a tempo.",
+            "É fundamental praticar a pronúncia diariamente.",
+            "O que você acha da literatura brasileira?"
+        ],
+        B2: [
+            "Caso chova amanhã, o evento será adiado.",
+            "É imprescindível que você estude os fonemas nasais.",
+            "A diversidade linguística do português é fascinante.",
+            "Poderíamos ter feito uma apresentação melhor."
+        ]
+    };
+
+    let currentScores = {
+        completeness: 85,
+        phoneme: 80,
+        fluency: 74,
+        prosody: 68
+    };
+
+    let historyRecords = [
+        { id: Date.now() + 1, sentence: "Você gostaria de visitar Lisboa amanhã?", date: "2025-03-22 14:32", scores: { completeness: 92, phoneme: 86, fluency: 70, prosody: 65 }, total: 3.9 },
+        { id: Date.now() + 2, sentence: "Onde fica a estação de São Bento?", date: "2025-03-20 09:15", scores: { completeness: 88, phoneme: 84, fluency: 78, prosody: 72 }, total: 4.1 }
+    ];
+
+    const squareFeeds = [
+        { id: 1, user: "Mariana Silva", avatar: "M", time: "2小时前", sentence: "Você gostaria de visitar Lisboa amanhã?", scores: { completeness: 95, phoneme: 89, fluency: 82, prosody: 79 }, total: 4.4 },
+        { id: 2, user: "João Mendes", avatar: "J", time: "昨天", sentence: "A comida portuguesa é deliciosa!", scores: { completeness: 88, phoneme: 91, fluency: 85, prosody: 80 }, total: 4.5 },
+        { id: 3, user: "Catarina Lima", avatar: "C", time: "3天前", sentence: "Eu aprendo português todos os dias.", scores: { completeness: 79, phoneme: 76, fluency: 88, prosody: 83 }, total: 4.0 }
+    ];
+
+    let currentSentenceText = "Você gostaria de visitar Lisboa amanhã?";
+    let currentLevel = "A1";
+
+    // 更新评测界面UI
+    function updateEvalUI() {
+        const container = document.getElementById("metricsContainer");
+        if(!container) return;
+        container.innerHTML = "";
+        let totalPercent = 0;
+        for(let d of DIMENSIONS) {
+            let val = currentScores[d.key];
+            totalPercent += val;
+            let fillClass = (d.key === "fluency" || d.key === "prosody") ? "fill-orange" : "fill-green";
+            const metricHtml = `
+                <div class="metric-card">
+                    <div class="metric-title">${d.name}</div>
+                    <div class="metric-percent">${val}%</div>
+                    <div class="progress-bar-bg"><div class="progress-fill ${fillClass}" style="width: ${val}%;"></div></div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', metricHtml);
+        }
+        const avgScore = (totalPercent / 4) / 20;
+        const finalScore = avgScore.toFixed(1);
+        document.getElementById("totalScore").innerText = finalScore;
+        let suggestion = "";
+        if(currentScores.prosody < 70) suggestion = "🎵 韵律得分偏低，尝试放慢语速，注意句子重音和语调起伏。";
+        else if(currentScores.fluency < 75) suggestion = "🗣️ 流畅度待提升，减少停顿，连读更自然。";
+        else if(currentScores.phoneme < 80) suggestion = "🔊 音素准确度需加强，尤其注意鼻元音和清浊辅音。";
+        else suggestion = "🌟 整体优秀！保持练习，葡语腔调更地道。";
+        document.getElementById("suggestionText").innerHTML = `💡 ${suggestion}`;
+        document.getElementById("currentSentence").innerText = currentSentenceText;
+    }
+
+    function simulateRandomScores() {
+        currentScores = {
+            completeness: Math.floor(Math.random() * (95 - 70 + 1) + 70),
+            phoneme: Math.floor(Math.random() * (92 - 65 + 1) + 65),
+            fluency: Math.floor(Math.random() * (88 - 60 + 1) + 60),
+            prosody: Math.floor(Math.random() * (85 - 55 + 1) + 55)
+        };
+        updateEvalUI();
+    }
+
+    function simulateRecording() {
+        const recordBtn = document.getElementById("recordButton");
+        const waveDiv = document.getElementById("waveVisual");
+        const hintSpan = document.getElementById("recordingHint");
+        recordBtn.classList.add("wave-animation");
+        waveDiv.style.visibility = "visible";
+        hintSpan.innerText = "🎙️ 录音中... 请朗读葡语句子";
+        setTimeout(() => {
+            recordBtn.classList.remove("wave-animation");
+            waveDiv.style.visibility = "hidden";
+            hintSpan.innerText = "✅ 分析完成！查看多维评分";
+            simulateRandomScores();
+        }, 1500);
+    }
+
+    function saveCurrentToHistory() {
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()} ${now.getHours()}:${now.getMinutes()}`;
+        const totalPercent = Object.values(currentScores).reduce((a,b)=>a+b,0);
+        const totalScore = (totalPercent / 4 / 20).toFixed(1);
+        const newRecord = {
+            id: Date.now(),
+            sentence: currentSentenceText,
+            date: dateStr,
+            scores: {...currentScores},
+            total: parseFloat(totalScore)
+        };
+        historyRecords.unshift(newRecord);
+        renderHistoryList();
+        updateProfileStats();
+        alert("✅ 已保存至历史评测");
+    }
+
+    function renderHistoryList() {
+        const container = document.getElementById("historyListContainer");
+        const emptyMsg = document.getElementById("emptyHistoryMsg");
+        if(!container) return;
+        if(historyRecords.length === 0) {
+            container.innerHTML = "";
+            if(emptyMsg) emptyMsg.style.display = "block";
+            return;
+        }
+        if(emptyMsg) emptyMsg.style.display = "none";
+        container.innerHTML = "";
+        historyRecords.forEach(rec => {
+            const dimHtml = DIMENSIONS.map(d => `<span><strong>${d.name.slice(0,2)}</strong> ${rec.scores[d.key]}%</span>`).join(" ");
+            const recordDiv = document.createElement("div");
+            recordDiv.className = "history-item";
+            recordDiv.innerHTML = `
+                <div style="display:flex; justify-content:space-between;"><span style="font-weight:600;">${rec.sentence.length > 30 ? rec.sentence.slice(0,30)+"..." : rec.sentence}</span><span style="font-size:11px; color:#8E9AAE;">${rec.date}</span></div>
+                <div class="history-score-row">
+                    <div class="history-dimensions">${dimHtml}</div>
+                    <span style="font-weight:800; color:#2C6E9F;">${rec.total}</span>
+                    <i class="fas fa-trash-alt" style="color:#b91c1c; cursor:pointer;" data-id="${rec.id}"></i>
+                </div>
+            `;
+            container.appendChild(recordDiv);
+            const delIcon = recordDiv.querySelector(".fa-trash-alt");
+            delIcon.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const id = parseInt(delIcon.getAttribute("data-id"));
+                historyRecords = historyRecords.filter(r => r.id !== id);
+                renderHistoryList();
+                updateProfileStats();
+            });
+        });
+    }
+
+    function updateProfileStats() {
+        const totalCount = historyRecords.length;
+        let sum = 0;
+        historyRecords.forEach(r => sum += r.total);
+        const avg = totalCount === 0 ? 0 : (sum / totalCount).toFixed(1);
+        document.getElementById("statCount").innerText = totalCount;
+        document.getElementById("statAvg").innerText = avg;
+    }
+
+    function renderSquare() {
+        const container = document.getElementById("squareFeedList");
+        if(!container) return;
+        container.innerHTML = "";
+        squareFeeds.forEach(feed => {
+            const feedDiv = document.createElement("div");
+            feedDiv.className = "feed-card";
+            feedDiv.innerHTML = `
+                <div class="feed-header">
+                    <div class="avatar">${feed.avatar}</div>
+                    <div><strong>${feed.user}</strong><div style="font-size:11px; color:#8E9AAE;">${feed.time}</div></div>
+                </div>
+                <div class="feed-sentence">“${feed.sentence}”</div>
+                <div class="micro-metrics">
+                    <span><i class="fas fa-check-circle"></i>完整 ${feed.scores.completeness}%</span>
+                    <span><i class="fas fa-language"></i>音素 ${feed.scores.phoneme}%</span>
+                    <span><i class="fas fa-tachometer-alt"></i>流畅 ${feed.scores.fluency}%</span>
+                    <span><i class="fas fa-music"></i>韵律 ${feed.scores.prosody}%</span>
+                </div>
+                <div style="display: flex; gap: 24px; margin-top: 10px; color:#5E6F8D;">
+                    <span><i class="far fa-heart"></i> ${Math.floor(Math.random()*80+20)}</span>
+                    <span><i class="far fa-comment"></i> ${Math.floor(Math.random()*15)}</span>
+                    <span><i class="fas fa-share-alt"></i></span>
+                </div>
+            `;
+            container.appendChild(feedDiv);
+        });
+    }
+
+    // 评测库渲染
+    function renderLibrary(level) {
+        const sentences = libraryData[level] || [];
+        const container = document.getElementById("sentencesList");
+        if(!container) return;
+        container.innerHTML = "";
+        sentences.forEach(sentence => {
+            const card = document.createElement("div");
+            card.className = "sentence-card";
+            card.innerHTML = `
+                <div class="sentence-text">${sentence}</div>
+                <div class="start-icon"><i class="fas fa-chevron-right"></i></div>
+            `;
+            card.addEventListener("click", () => {
+                // 选择句子，跳转到评测页
+                currentSentenceText = sentence;
+                updateEvalUI();
+                // 切换到评测tab
+                switchTab("eval");
+            });
+            container.appendChild(card);
+        });
+    }
+
+    function initLibraryTabs() {
+        const levels = Object.keys(libraryData);
+        const tabsContainer = document.getElementById("levelTabs");
+        if(!tabsContainer) return;
+        tabsContainer.innerHTML = "";
+        levels.forEach(level => {
+            const tab = document.createElement("div");
+            tab.className = `level-tab ${level === currentLevel ? 'active-level' : ''}`;
+            tab.innerText = level;
+            tab.addEventListener("click", () => {
+                currentLevel = level;
+                document.querySelectorAll(".level-tab").forEach(t => t.classList.remove("active-level"));
+                tab.classList.add("active-level");
+                renderLibrary(currentLevel);
+            });
+            tabsContainer.appendChild(tab);
+        });
+        renderLibrary(currentLevel);
+    }
+
+    function switchTab(tabId) {
+        const pages = {
+            eval: document.getElementById("pageEval"),
+            square: document.getElementById("pageSquare"),
+            library: document.getElementById("pageLibrary"),
+            profile: document.getElementById("pageProfile")
+        };
+        Object.values(pages).forEach(p => p.classList.remove("active-page"));
+        if(pages[tabId]) pages[tabId].classList.add("active-page");
+        document.querySelectorAll(".tab-item").forEach(t => t.classList.remove("tab-active"));
+        document.querySelector(`.tab-item[data-tab="${tabId}"]`).classList.add("tab-active");
+        if(tabId === "profile") {
+            renderHistoryList();
+            updateProfileStats();
+        }
+        if(tabId === "square") renderSquare();
+        if(tabId === "library") {
+            initLibraryTabs(); // 确保每次切换重新渲染（保持状态）
+        }
+    }
+
+    function refreshSentence() {
+        const allSentences = [...libraryData.A1, ...libraryData.A2, ...libraryData.B1, ...libraryData.B2];
+        const randomIndex = Math.floor(Math.random() * allSentences.length);
+        currentSentenceText = allSentences[randomIndex];
+        updateEvalUI();
+    }
+
+    function playStandard() {
+        alert("🔊 播放标准葡语发音 (AI示范音频模拟)");
+    }
+
+    function initTabs() {
+        const tabs = document.querySelectorAll(".tab-item");
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                const target = tab.getAttribute("data-tab");
+                switchTab(target);
+            });
+        });
+        switchTab("eval");
+    }
+
+    function bindEvents() {
+        document.getElementById("recordButton").addEventListener("click", simulateRecording);
+        document.getElementById("reEvalBtn").addEventListener("click", simulateRandomScores);
+        document.getElementById("saveRecordBtn").addEventListener("click", saveCurrentToHistory);
+        document.getElementById("refreshSentenceBtn").addEventListener("click", refreshSentence);
+        document.getElementById("playStandardAudio").addEventListener("click", playStandard);
+    }
+
+    function init() {
+        updateEvalUI();
+        renderSquare();
+        updateProfileStats();
+        renderHistoryList();
+        initLibraryTabs();
+        initTabs();
+        bindEvents();
+    }
+    init();
+</script>
+</body>
+</html>

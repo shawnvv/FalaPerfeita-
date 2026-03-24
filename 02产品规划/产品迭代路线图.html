@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品路线图 | FalaPerfeita 语音评测</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #F0F2F5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            padding: 40px 20px;
+            color: #1E2A3E;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 32px 28px 48px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2C6E9F;
+            border-left: 5px solid #2C6E9F;
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+        .sub {
+            color: #6C7A91;
+            margin-bottom: 40px;
+            font-size: 15px;
+            padding-left: 25px;
+        }
+        .timeline {
+            position: relative;
+            margin: 40px 0 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            background: linear-gradient(180deg, #2C6E9F, #B0C8E0);
+            border-radius: 3px;
+        }
+        .version-card {
+            position: relative;
+            margin-bottom: 48px;
+            padding-left: 55px;
+        }
+        .version-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 2px solid #2C6E9F;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #2C6E9F;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            z-index: 2;
+        }
+        .version-card:nth-child(1) .version-marker { background: #2C6E9F; color: white; border: none; }
+        .version-content {
+            background: #F9FBFE;
+            border-radius: 24px;
+            padding: 20px 24px;
+            transition: 0.2s;
+            border: 1px solid #E9EDF2;
+        }
+        .version-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed #E2E8F0;
+            padding-bottom: 10px;
+        }
+        .version-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1A2C3E;
+        }
+        .version-date {
+            background: #EFF2F7;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #2C6E9F;
+        }
+        .goal {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 12px 0 10px;
+            color: #2C6E9F;
+            display: inline-block;
+            background: #E9F0F9;
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .feature-item {
+            background: white;
+            border-radius: 20px;
+            padding: 12px 16px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #EDF2F7;
+        }
+        .feature-icon {
+            width: 28px;
+            color: #2C6E9F;
+            font-size: 16px;
+        }
+        .badge-priority {
+            font-size: 10px;
+            background: #F0F4FA;
+            padding: 2px 8px;
+            border-radius: 40px;
+            margin-left: 8px;
+            font-weight: 500;
+            color: #5E6F8D;
+        }
+        .metric-badge {
+            background: #F7F9FD;
+            padding: 8px 12px;
+            border-radius: 16px;
+            margin-top: 16px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #4A5B7A;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #E9EDF2;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 48px;
+            font-size: 12px;
+            color: #8E9AAE;
+            border-top: 1px solid #E9EDF2;
+            padding-top: 24px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .version-content { padding: 16px; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <h1>📌 产品版本迭代路线图</h1>
+    <div class="sub">FalaPerfeita · 葡语语音多维评测 · 2025 Q2 — 2026 Q1</div>
+
+    <div class="timeline">
+        <!-- V1.0 -->
+        <div class="version-card">
+            <div class="version-marker">1.0</div>
+            <div class="version-content">
+                <div class="version-header">
+                    <span class="version-name">🎯 核心闭环 · MVP</span>
+                    <span class="version-date">2025 Q2 (当前版本)</span>
+                </div>
+                <div class="goal"><i class="fas fa-flag-checkered"></i> 目标：验证四维评分 + 基础留存</div>
+                <div class="features">
+                    <div class="feature-item"><i class="fas fa-microphone-alt feature-icon"></i> 语音评测 (四维度: 完整度/音素/流畅度/韵律)</div>
+                    <div class="feature-item"><i class="fas fa-chart-line feature-icon"></i> 实时评分 + 综合得分 + 个性化建议</div>
+                    <div class="feature-item"><i class="fas fa-info-circle feature-icon"></i> 维度卡片点击 → 音素级错误详情<span class="badge-priority">P0 核心差异化</span></div>
+                    <div class="feature-item"><i class="fas fa-history feature-icon"></i> 历史评测记录 (保存/删除)</div>
+                    <div class="feature-item"><i class="fas fa-book-open feature-icon"></i> 评测库分级 (A1/A2/B1/B2) + 随机换句</div>
+                    <div class="feature-item"><i class="fas fa-users feature-icon"></i> 广场浏览 (作品卡片/四维微评分/点赞评论模拟)</div>
+                    <div class="feature-item"><i class="fas fa-user-circle feature-icon"></i> 个人中心 (统计/连续打卡/会员入口)</div>
+                    <div class="feature-item"><i class="fas fa-mobile-alt feature-icon"></i> 登录/注册体系 (密码/验证码/第三方模拟)</div>
+                </div>
+                <div class="metric-badge"><i class="fas fa-chart-simple"></i> 关键指标：评测完成率 ≥ 65% · 日留存 ≥ 30% · 维度点击率 ≥ 40%</div>
+            </div>
+        </div>
+
+        <!-- V1.5 -->
+        <div class="version-card">
+            <div class="version-marker">1.5</div>
+            <div class="version-content">
+                <div class="version-header">
+                    <span class="version-name">💬 社交增强 · 深度互动</span>
+                    <span class="version-date">2025 Q3</span>
+                </div>
+                <div class="goal"><i class="fas fa-rocket"></i> 目标：提升社区粘性，打造学习氛围</div>
+                <div class="features">
+                    <div class="feature-item"><i class="fas fa-file-alt feature-icon"></i> 评测详情页 (完整波形/四维雷达图/音素错误列表)</div>
+                    <div class="feature-item"><i class="fas fa-comment-dots feature-icon"></i> 评论/回复系统 + 点赞通知</div>
+                    <div class="feature-item"><i class="fas fa-user-plus feature-icon"></i> 用户主页 (历史作品/徽章/关注粉丝)</div>
+                    <div class="feature-item"><i class="fas fa-heart feature-icon"></i> 关注/粉丝列表 & 动态推送</div>
+                    <div class="feature-item"><i class="fas fa-bell feature-icon"></i> 消息中心 (系统通知/互动提醒)</div>
+                    <div class="feature-item"><i class="fas fa-tag feature-icon"></i> 话题标签 & 热门挑战榜单</div>
+                </div>
+                <div class="metric-badge"><i class="fas fa-chart-simple"></i> 关键指标：人均评论数 ≥ 0.8 · 关注转化率 ≥ 15% · 详情页渗透率 ≥ 35%</div>
+            </div>
+        </div>
+
+        <!-- V2.0 -->
+        <div class="version-card">
+            <div class="version-marker">2.0</div>
+            <div class="version-content">
+                <div class="version-header">
+                    <span class="version-name">📊 数据驱动 · 个性化学习</span>
+                    <span class="version-date">2025 Q4</span>
+                </div>
+                <div class="goal"><i class="fas fa-chart-line"></i> 目标：AI辅助纠错，可视化成长路径</div>
+                <div class="features">
+                    <div class="feature-item"><i class="fas fa-chart-pie feature-icon"></i> 学习统计看板 (四维度趋势图/雷达图/周报月报)</div>
+                    <div class="feature-item"><i class="fas fa-spell-check feature-icon"></i> 错音本 (自动归类音素错误，针对性练习)</div>
+                    <div class="feature-item"><i class="fas fa-brain feature-icon"></i> AI逐音素纠错报告 (真实ASR对接，替代模拟数据)</div>
+                    <div class="feature-item"><i class="fas fa-gem feature-icon"></i> 个性化推荐 (评测库句子推荐 + 广场内容推荐)</div>
+                    <div class="feature-item"><i class="fas fa-calendar-week feature-icon"></i> 学习打卡日历 & 连续成就系统</div>
+                    <div class="feature-item"><i class="fas fa-search feature-icon"></i> 全局搜索 (用户/句子/标签)</div>
+                </div>
+                <div class="metric-badge"><i class="fas fa-chart-simple"></i> 关键指标：学习看板点击率 ≥ 50% · 错音本使用率 ≥ 40% · 7日复访率提升 20%</div>
+            </div>
+        </div>
+
+        <!-- V2.5 -->
+        <div class="version-card">
+            <div class="version-marker">2.5</div>
+            <div class="version-content">
+                <div class="version-header">
+                    <span class="version-name">💎 商业化 · 会员体系</span>
+                    <span class="version-date">2026 Q1</span>
+                </div>
+                <div class="goal"><i class="fas fa-chart-line"></i> 目标：建立可持续商业模式，高级功能付费</div>
+                <div class="features">
+                    <div class="feature-item"><i class="fas fa-crown feature-icon"></i> VIP订阅页 (月/季/年) + 支付流程</div>
+                    <div class="feature-item"><i class="fas fa-infinity feature-icon"></i> 无限评测 + 高级韵律分析报告</div>
+                    <div class="feature-item"><i class="fas fa-file-audio feature-icon"></i> 发音对比功能 (用户录音 vs 标准音波形对比)</div>
+                    <div class="feature-item"><i class="fas fa-chalkboard-teacher feature-icon"></i> 专属1对1 AI教练 (发音薄弱点定制训练计划)</div>
+                    <div class="feature-item"><i class="fas fa-ticket-alt feature-icon"></i> 优惠券/兑换码系统 + 限时活动</div>
+                    <div class="feature-item"><i class="fas fa-chart-simple feature-icon"></i> 数据导出 (PDF报告/历史记录导出)</div>
+                </div>
+                <div class="metric-badge"><i class="fas fa-chart-simple"></i> 关键指标：付费转化率 ≥ 5% · ARPU ≥ ¥30 · 会员复购率 ≥ 60%</div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; margin: 20px 0 0;">
+        <div style="flex:1; min-width: 180px; background:#F9FBFE; border-radius: 24px; padding: 16px;">
+            <i class="fas fa-calendar-alt" style="color:#2C6E9F; font-size: 24px;"></i>
+            <div style="font-weight:700; margin: 8px 0 4px;">发布节奏</div>
+            <div style="font-size:13px;">每季度一个大版本，每2周一次hotfix/小迭代。V1.0已完成原型验证，V1.5启动开发。</div>
+        </div>
+        <div style="flex:1; min-width: 180px; background:#F9FBFE; border-radius: 24px; padding: 16px;">
+            <i class="fas fa-flag-checkered" style="color:#2C6E9F; font-size: 24px;"></i>
+            <div style="font-weight:700; margin: 8px 0 4px;">里程碑</div>
+            <div style="font-size:13px;">2025.06 V1.0内测 → 2025.09 V1.5公测 → 2025.12 V2.0全量 → 2026.03 V2.5商业化上线</div>
+        </div>
+        <div style="flex:1; min-width: 180px; background:#F9FBFE; border-radius: 24px; padding: 16px;">
+            <i class="fas fa-chart-line" style="color:#2C6E9F; font-size: 24px;"></i>
+            <div style="font-weight:700; margin: 8px 0 4px;">核心北极星指标</div>
+            <div style="font-size:13px;">用户周均评测次数 → 从V1.0的2.5次提升至V2.5的5.5次</div>
+        </div>
+    </div>
+
+    
+</div>
+</body>
+</html>
